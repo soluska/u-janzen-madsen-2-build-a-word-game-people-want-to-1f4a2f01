@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morph Chain — Change One Letter</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>MORPH CHAIN</h1>
+    <p class="tagline">Change <strong>one letter</strong>. Keep the chain alive.</p>
+  </div>
+  <div class="hud" aria-label="Score board">
+    <div class="hud-box"><span class="hud-label">Score</span><span id="score" class="hud-value">0</span></div>
+    <div class="hud-box"><span class="hud-label">Time</span><span id="time" class="hud-value">75</span></div>
+    <div class="hud-box"><span class="hud-label">Chain</span><span id="chainCount" class="hud-value">1</span></div>
+    <div class="hud-box bonus"><span class="hud-label">Bonus letter</span><span id="bonus" class="hud-value">E</span></div>
+  </div>
+</header>
+
+<main class="layout">
+  <section class="panel game-panel" aria-label="Game">
+    <p class="prompt">Current word — morph it by exactly one letter:</p>
+    <div id="tiles" class="tiles" aria-live="polite"></div>
+
+    <form id="morphForm" class="morph-row" autocomplete="off">
+      <input id="wordInput" type="text" maxlength="4" placeholder="TYPE A 4-LETTER WORD" aria-label="Your next word">
+      <button type="submit" class="primary">Morph →</button>
+    </form>
+    <p id="feedback" class="feedback" role="status" aria-live="polite">Change one letter to begin your chain.</p>
+
+    <div class="buttons">
+      <button id="hintBtn" type="button">Hint (−15 pts)</button>
+      <button id="newChainBtn" type="button">New chain</button>
+      <button id="restartBtn" type="button">Restart round</button>
+    </div>
+
+    <h2 class="chain-title">Your chain</h2>
+    <div id="chain" class="chain"></div>
+  </section>
+
+  <aside class="panel howto" aria-label="How to play">
+    <h2>How to play</h2>
+    <ol>
+      <li>Look at the current word, e.g. <b>COLD</b>.</li>
+      <li>Type a real 4-letter word that differs by <b>exactly one letter</b>: COLD → <b>CORD</b>.</li>
+      <li>Press <b>Enter</b> or click <b>Morph</b>. Valid words extend your chain and score.</li>
+      <li>Never repeat a word already in the chain.</li>
+      <li>Beat the 75-second clock: longer chains score more.</li>
+    </ol>
+    <div class="twist">
+      <h3>The twist</h3>
+      <p>You never guess a hidden word — you <b>steer the word itself</b>, one letter at a time. The <b>bonus letter</b> keeps moving, so the best route through the chain keeps changing.</p>
+    </div>
+    <h3>Scoring</h3>
+    <ul>
+      <li>Each morph: 10 pts + the new letter's value.</li>
+      <li>Land on the bonus letter: +20 extra.</li>
+      <li>Hint: −15 pts. Stuck? Start a new chain, keep your score.</li>
+    </ul>
+    <h3>Controls</h3>
+    <p>Keyboard: type + <b>Enter</b>. Mouse: click Morph, Hint, New chain, or Restart.</p>
+  </aside>
+</main>
+
+<div id="endOverlay" class="overlay hidden" role="dialog" aria-label="Round complete">
+  <div class="overlay-card">
+    <h2>Round complete!</h2>
+    <p class="final-score">Final score: <strong id="finalScore">0</strong></p>
+    <p id="finalStats">0 morphs</p>
+    <p class="final-chain-label">Your longest journey:</p>
+    <p id="finalChain" class="final-chain"></p>
+    <button id="playAgainBtn" type="button" class="primary big">Play again</button>
+  </div>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
